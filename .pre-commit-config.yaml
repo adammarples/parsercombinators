@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: notebook-to-readme
+        name: Convert notebook to README
+        entry: uv run jupyter nbconvert --to markdown --output README.md parsercombinators.ipynb
+        language: system
+        files: parsercombinators\.ipynb$
+        pass_filenames: false
